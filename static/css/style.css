@@ -1,0 +1,253 @@
+
+
+
+  :root{
+    --bg: linear-gradient(135deg, #eef2ff 0%, #fafcff 100%);
+    --card-bg: rgba(255,255,255,0.88);
+    --muted: #6c7585;
+    --text: #0b1220;
+    --accent: #4f7bff;
+    --control-bg: rgba(255,255,255,0.6);
+
+    --surface-shadow: 0 14px 40px rgba(15, 23, 42, 0.15);
+    --hover-shadow: 0 18px 48px rgba(15, 23, 42, 0.22);
+
+    /* KPI gradients */
+    --grad-blue: linear-gradient(135deg,#4f7bff,#4da1ff,#6aa8ff);
+    --grad-green: linear-gradient(135deg,#10b981,#2dd99a,#34d399);
+    --grad-orange: linear-gradient(135deg,#f59e0b,#ffb847,#fbbf24);
+    --grad-red: linear-gradient(135deg,#ef4444,#ff6767,#f87171);
+
+    --glow-blue: rgba(79,123,255,0.6);
+    --glow-green: rgba(16,185,129,0.6);
+    --glow-orange: rgba(251,191,36,0.6);
+    --glow-red: rgba(239,68,68,0.65);
+  }
+
+  html,body{
+    background:var(--bg);
+    color:var(--text);
+    transition: background .25s ease, color .25s ease;
+    font-family: Inter,"Segoe UI",Roboto,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ===============================
+         NAVBAR – Premium
+  ================================*/
+  nav.navbar{
+    background: linear-gradient(135deg, #ffffffdd, #f3f6ffcc);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,255,255,0.45);
+    box-shadow: 0 12px 34px rgba(0,0,0,0.06);
+    animation: navFade 0.6s ease forwards;
+  }
+  @keyframes navFade {
+    from { opacity:0; transform:translateY(-10px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  /* ===============================
+         CARDS + GLASSMORPHISM
+  ================================*/
+  .card-transparent{
+    background: var(--card-bg);
+    backdrop-filter: blur(18px);
+    border-radius: 1rem;
+    border: 1px solid rgba(255,255,255,0.5);
+    box-shadow: var(--surface-shadow);
+    transition: transform .25s ease, box-shadow .25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Floating parallax hover */
+  .card-transparent:hover{
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: var(--hover-shadow);
+  }
+
+  /* Neon edge on hover */
+  .card-transparent:hover::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:1rem;
+    background: radial-gradient(circle at top left, rgba(79,123,255,0.18), transparent 40%);
+    pointer-events:none;
+  }
+
+  /* ===============================
+         KPI CARDS – PREMIUM
+  ================================*/
+  .kpi-card{
+    background: var(--card-bg);
+    backdrop-filter: blur(18px);
+    border-radius: 1rem;
+    border: 1px solid rgba(255,255,255,0.5);
+    box-shadow: var(--surface-shadow);
+    transition: transform .25s ease, box-shadow .25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .kpi-card:hover{
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: var(--hover-shadow);
+  }
+
+  .kpi-card:hover::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:1rem;
+    background: radial-gradient(circle at center, rgba(79,123,255,0.20), transparent 45%);
+    pointer-events:none;
+  }
+
+  /* Gradient titles for premium shine */
+  .kpi-card .h5{
+    background: var(--grad-blue);
+    -webkit-background-clip: text;
+    color: transparent;
+    font-weight: 700;
+  }
+
+  /* ===============================
+         RISK BADGES – Premium
+  ================================*/
+  .badge-risk-low{
+    background: var(--grad-green);
+    color:#fff;
+    box-shadow: 0 4px 14px var(--glow-green);
+    animation: popIn 0.45s ease;
+  }
+
+  .badge-risk-med{
+    background: var(--grad-orange);
+    color:#fff;
+    box-shadow: 0 4px 14px var(--glow-orange);
+    animation: popIn 0.45s ease;
+  }
+
+  .badge-risk-high{
+    background: var(--grad-red);
+    color:#fff;
+    box-shadow: 0 4px 14px var(--glow-red);
+    animation: popIn 0.45s ease;
+  }
+
+  @keyframes popIn{
+    from{ transform:scale(.6); opacity:0; }
+    to{ transform:scale(1); opacity:1; }
+  }
+
+  /* ===============================
+         INPUTS / CONTROLS
+  ================================*/
+  .form-control{
+    border-radius:.55rem;
+    background:rgba(255,255,255,0.75);
+    border:1px solid rgba(0,0,0,0.08);
+    transition:box-shadow .25s ease, border .25s ease;
+  }
+
+  .form-control:focus{
+    border-color:var(--accent);
+    box-shadow:0 0 0 4px rgba(79,123,255,0.22);
+  }
+
+  /* ===============================
+         BUTTONS
+  ================================*/
+  .btn-primary{
+    background: var(--grad-blue);
+    border:none;
+    box-shadow:0 5px 14px var(--glow-blue);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+
+  .btn-primary:hover{
+    transform: translateY(-2px);
+    box-shadow:0 8px 20px var(--glow-blue);
+  }
+
+  /* ===============================
+         PROGRESS BAR – Premium Glow
+  ================================*/
+  .progress{
+    border-radius:1rem;
+    height:26px;
+    background:rgba(255,255,255,0.4);
+    backdrop-filter:blur(10px);
+  }
+
+  .progress-bar{
+    border-radius:1rem;
+    font-weight:700;
+    background:var(--grad-red);
+    box-shadow:0 0 12px var(--glow-red);
+    transition: width .35s ease;
+  }
+
+  /* ===============================
+         GAUGE – Animated Premium
+  ================================*/
+  #gauge-arc{
+    transition: stroke-dasharray .6s cubic-bezier(.4,0,.2,1);
+    stroke-linecap:round;
+    filter: drop-shadow(0 4px 8px rgba(79,123,255,0.45));
+  }
+
+  .gauge-text{
+    font-size:20px;
+    font-weight:700;
+    fill:#4f7bff;
+  }
+
+  /* ===============================
+         TABLES
+  ================================*/
+  table{
+    border-radius:.75rem;
+    overflow:hidden;
+    background:rgba(255,255,255,0.65);
+    backdrop-filter: blur(12px);
+  }
+  th{
+    background:rgba(0,0,0,0.06);
+  }
+
+  /* ===============================
+         SCROLL ANIMATION
+  ================================*/
+  .fade-in{
+    animation:fadeIn .9s ease forwards;
+  }
+
+  @keyframes fadeIn{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  /* ===============================
+         FOOTER
+  ================================*/
+  .footer{
+    background:transparent;
+    margin-top:1rem;
+    padding:1.4rem 0;
+    font-size:.9rem;
+    color:#6b7280;
+  }
+  .gauge {
+    width: 140px;
+    height: 140px;
+    transform: rotate(-90deg);
+  }
+  .gauge-text {
+    font-size: 18px;
+    font-weight: bold;
+    fill: #0d6efd;
+  }
+
